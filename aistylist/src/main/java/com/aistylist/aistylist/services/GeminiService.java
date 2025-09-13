@@ -1,0 +1,45 @@
+package com.aistylist.aistylist.services;
+
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Service;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.multipart.MultipartFile;
+
+import lombok.AllArgsConstructor;
+
+@Service
+@AllArgsConstructor
+public class GeminiService {
+
+    private final RestTemplate restTemplate;
+
+    public String rateOutfitByGemini(MultipartFile image) {
+        try {
+            // Create headers for multipart/form-data
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+            // Create multipart body
+            MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+            body.add("image", image.getResource());
+
+            HttpEntity<MultiValueMap<String, Object>> requestEntity = 
+                new HttpEntity<>(body, headers);
+
+            // Make the POST request with proper URL scheme
+            String response = restTemplate.postForObject(
+                "http://localhost:8000/gemini/rate-outfit", 
+                requestEntity, 
+                String.class
+            );
+
+            return response;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to rate outfit: " + e.getMessage());
+        }
+    }
+}
