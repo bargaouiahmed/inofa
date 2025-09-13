@@ -125,4 +125,79 @@ async resetPassword(email:string, code:string, newPassword:string){
     throw new Error("Password reset failed. Please try again."); 
   }
 }
+
+// Authentication verification methods
+async verifyToken(): Promise<boolean> {
+  try {
+    const response = await firstValueFrom(
+      this.http.get(this.baseUrl + "verify-token", { responseType: 'text' })
+    );
+    console.log("Token verification response:", response);
+    return true;
+  } catch (error: any) {
+    console.error("Token verification failed:", error);
+    return false;
+  }
+}
+
+async refreshToken(): Promise<boolean> {
+  try {
+    const response = await firstValueFrom(
+      this.http.get(this.baseUrl + "refresh", { responseType: 'text' })
+    );
+    console.log("Token refresh response:", response);
+    return true;
+  } catch (error: any) {
+    console.error("Token refresh failed:", error);
+    return false;
+  }
+}
+
+async isAuthenticated(): Promise<boolean> {
+  // First try to verify current token
+  const isTokenValid = await this.verifyToken();
+  
+  if (isTokenValid) {
+    return true;
+  }
+  
+  // If token is invalid, try to refresh
+  const refreshSuccess = await this.refreshToken();
+  
+  if (refreshSuccess) {
+    // After refresh, verify the new token
+    return await this.verifyToken();
+  }
+  
+  return false;
+}
+
+async getCurrentUser() {
+  try {
+    const response = await firstValueFrom(
+      this.http.get(this.baseUrl + "me")
+    );
+    console.log("Current user response:", response);
+    return response;
+  } catch (error: any) {
+    console.error("Get current user failed:", error);
+    return null;
+  }
+}
+
+// Logout method to clear any client-side state if needed
+async logout(): Promise<boolean> {
+  try {
+    const response = await firstValueFrom(
+      this.http.post(this.baseUrl + "logout", {}, { responseType: 'text' })
+    );
+    console.log("Logout response:", response);
+    return true;
+  } catch (error: any) {
+    console.error("Logout failed:", error);
+    // Even if the logout request fails, we can consider it successful
+    // since the httpOnly cookies might already be expired
+    return true;
+  }
+}
 }

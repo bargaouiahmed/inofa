@@ -33,8 +33,25 @@ public class SecurityFilterChainConfig {
 
     @Bean 
     UrlBasedCorsConfigurationSource corsConfigurationSource() {
+        org.springframework.web.cors.CorsConfiguration configuration = new org.springframework.web.cors.CorsConfiguration();
+        
+        // Allow specific origins (your frontend)
+        configuration.setAllowedOrigins(java.util.List.of("http://localhost:4200"));
+        
+        // Allow credentials (cookies)
+        configuration.setAllowCredentials(true);
+        
+        // Allow specific headers
+        configuration.setAllowedHeaders(java.util.List.of("*"));
+        
+        // Allow specific HTTP methods
+        configuration.setAllowedMethods(java.util.List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
+        
+        // Expose headers that the client can access
+        configuration.setExposedHeaders(java.util.List.of("Set-Cookie"));
+        
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", new org.springframework.web.cors.CorsConfiguration().applyPermitDefaultValues());
+        source.registerCorsConfiguration("/**", configuration);
         return source;
     }
 

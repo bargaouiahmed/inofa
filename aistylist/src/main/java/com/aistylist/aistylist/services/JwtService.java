@@ -123,17 +123,17 @@ public class JwtService {
         TokenPair tokenPair = generateTokenPair(authentication);
         ResponseCookie accessCookie = ResponseCookie.from("accessToken", tokenPair.getAccessToken())
                 .httpOnly(true)
-                .secure(true)
+                .secure(false)  // Set to false for local development (http://localhost)
                 .path("/")
                 .maxAge(jwtExpirationMs / 1000)  // Use access token expiration
-                .sameSite("Strict")
+                .sameSite("Lax")  // Changed from Strict to Lax for cross-origin requests
                 .build();
         ResponseCookie refreshCookie = ResponseCookie.from("refreshToken", tokenPair.getRefreshToken())
                 .httpOnly(true)
-                .secure(true)
+                .secure(false)  // Set to false for local development (http://localhost)
                 .path("/")
                 .maxAge(refreshExpirationMs / 1000)  // Use refresh token expiration
-                .sameSite("Strict")
+                .sameSite("Lax")  // Changed from Strict to Lax for cross-origin requests
                 .build();
         return new CookiesTokenPair(accessCookie, refreshCookie);
     }

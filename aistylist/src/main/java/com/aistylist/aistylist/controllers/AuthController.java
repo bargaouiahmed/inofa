@@ -1,5 +1,6 @@
 package com.aistylist.aistylist.controllers;
 
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,6 +17,7 @@ import com.aistylist.aistylist.services.AuthService;
 import com.aistylist.aistylist.services.special.CustomHttpServletRequestService;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.AllArgsConstructor;
 
 @RestController
@@ -41,16 +43,15 @@ public class AuthController {
     }
     
     @PostMapping("/signin")
-    public ResponseEntity<?> signIn(@RequestBody SignUpRequest request) {
+    public ResponseEntity<?> signIn(@RequestBody SignUpRequest request, HttpServletResponse response) {
         String email = request.getEmail();
         String password = request.getPassword();
         try {
             CookiesTokenPair tokenPair = authService.signIn(email, password);
-            // Set both cookies in the header
-            return ResponseEntity.ok()
-                .header("Set-Cookie", tokenPair.getAccessTokenCookie().toString())
-                .header("Set-Cookie", tokenPair.getRefreshTokenCookie().toString())
-                .body(tokenPair);
+            // Set both cookies properly in the response
+            response.addHeader("Set-Cookie", tokenPair.getAccessTokenCookie().toString());
+            response.addHeader("Set-Cookie", tokenPair.getRefreshTokenCookie().toString());
+            return ResponseEntity.ok().body(tokenPair);
         } catch (Exception e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
@@ -145,6 +146,37 @@ public class AuthController {
                 return ResponseEntity.status(401).body(e.getMessage());
             }
         }
+
+        @PostMapping("/logout")
+        public ResponseEntity<?> logout(HttpServletResponse response){
+            try{
+                // Clear the httpOnly cookies by setting them to expire immediately
+                ResponseCookie expiredAccessCookie = ResponseCookie.from("accessToken", "")
+                    .httpOnly(true)
+                    .secure(false)  // Set to false for local development
+                    .path("/")
+                    .maxAge(0)  // Expire immediately
+                    .sameSite("Lax")
+                    .build();
+                
+                ResponseCookie expiredRefreshCookie = ResponseCookie.from("refreshToken", "")
+                    .httpOnly(true)
+                    .secure(false)  // Set to false for local development
+                    .path("/")
+                    .maxAge(0)  // Expire immediately
+                    .sameSite("Lax")
+                    .build();
+                
+                // Set the expired cookies in the response
+                response.addHeader("Set-Cookie", expiredAccessCookie.toString());
+                response.addHeader("Set-Cookie", expiredRefreshCookie.toString());
+                
+                return ResponseEntity.ok("Logged out successfully");
+            } catch (Exception e) {
+                return ResponseEntity.status(500).body("Logout failed: " + e.getMessage());
+            }
+        }
+
         @PostMapping("/verify-reset-code")
         public ResponseEntity<?> verifyResetCode(@RequestBody ResetPasswordRequest request){
             String email = request.getEmail();

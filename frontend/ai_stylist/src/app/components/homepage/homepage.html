@@ -1,5 +1,53 @@
+<!-- User Welcome Header -->
+<section class="pt-20 pb-4 px-4">
+    <div class="container mx-auto">
+        <div class="flex justify-between items-center">
+            <!-- Welcome Message -->
+            <div class="flex items-center space-x-3">
+                @if (isLoadingUser()) {
+                    <div class="animate-pulse flex items-center space-x-3">
+                        <div class="h-10 w-10 bg-gray-700 rounded-full"></div>
+                        <div class="h-6 w-32 bg-gray-700 rounded"></div>
+                    </div>
+                } @else {
+                    <div class="flex items-center space-x-3">
+                        <div class="h-10 w-10 bg-gradient-to-r from-indigo-500 to-pink-500 rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-lg">
+                                {{ getUserDisplayName().charAt(0).toUpperCase() }}
+                            </span>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-white">
+                                Hello, {{ getUserDisplayName() }}! 👋
+                            </h1>
+                            <p class="text-gray-400 text-sm">Welcome back to your AI Stylist Suite</p>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Logout Button -->
+            <button 
+                (click)="logout()"
+                [disabled]="isLoggingOut()"
+                class="flex items-center space-x-2 bg-red-600 hover:bg-red-700 disabled:bg-red-800 disabled:cursor-not-allowed text-white font-semibold px-4 py-2 rounded-lg transition-colors"
+            >
+                @if (isLoggingOut()) {
+                    <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <span>Logging out...</span>
+                } @else {
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                    </svg>
+                    <span>Logout</span>
+                }
+            </button>
+        </div>
+    </div>
+</section>
+
 <!-- AI Stylist Suite Section -->
-<section class="min-h-screen pt-32 pb-16 px-4">
+<section class="pb-16 px-4">
     <div class="container mx-auto">
         <div class="text-center mb-12">
             <h2 class="text-4xl md:text-5xl font-bold text-white">AI Stylist Suite</h2>
