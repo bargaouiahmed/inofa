@@ -1,6 +1,7 @@
 import { Component, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { RateOutfit } from '../rate-outfit/rate-outfit';
+import { ColorHarmonyComponent } from '../color-harmony/color-harmony';
 import { Authservice } from '../../services/authservice';
 import { CommonModule } from '@angular/common';
 
@@ -13,7 +14,7 @@ interface User {
 @Component({
   selector: 'app-homepage',
   standalone: true,
-  imports: [RateOutfit, CommonModule],
+  imports: [RateOutfit, ColorHarmonyComponent, CommonModule],
   templateUrl: './homepage.html',
   styleUrl: './homepage.css'
 })

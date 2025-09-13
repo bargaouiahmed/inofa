@@ -41,28 +41,33 @@ public class JwtFilter extends OncePerRequestFilter {
         }
         
         TokenPair tokenPair = customHttpServletRequestService.extractTokenPairFromRequestCookie(request);
-        if (tokenPair != null) {
-            String email = jwtService.extractUsernameFromToken(tokenPair.getAccessToken());
-            
-            // Check if user is not already authenticated
-            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-                UserDetails userDetails = userDetailsService.loadUserByUsername(email);
+        if (tokenPair != null && tokenPair.getAccessToken() != null && !tokenPair.getAccessToken().trim().isEmpty()) {
+            try {
+                String email = jwtService.extractUsernameFromToken(tokenPair.getAccessToken());
                 
-                if (userDetails != null && jwtService.isValidToken(tokenPair.getAccessToken(), userDetails)) {
-                    // Create authentication token
-                    UsernamePasswordAuthenticationToken authToken = 
-                        new UsernamePasswordAuthenticationToken(
-                            userDetails, 
-                            null, 
-                            userDetails.getAuthorities()
-                        );
+                // Check if user is not already authenticated
+                if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                    UserDetails userDetails = userDetailsService.loadUserByUsername(email);
                     
-                    // Set authentication details
-                    authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
-                    
-                    // Set authentication in SecurityContext
-                    SecurityContextHolder.getContext().setAuthentication(authToken);
+                    if (userDetails != null && jwtService.isValidToken(tokenPair.getAccessToken(), userDetails)) {
+                        // Create authentication token
+                        UsernamePasswordAuthenticationToken authToken = 
+                            new UsernamePasswordAuthenticationToken(
+                                userDetails, 
+                                null, 
+                                userDetails.getAuthorities()
+                            );
+                        
+                        // Set authentication details
+                        authToken.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
+                        
+                        // Set authentication in SecurityContext
+                        SecurityContextHolder.getContext().setAuthentication(authToken);
+                    }
                 }
+            } catch (Exception e) {
+                // Log the error but don't break the filter chain
+                System.err.println("JWT Authentication error: " + e.getMessage());
             }
         }
         

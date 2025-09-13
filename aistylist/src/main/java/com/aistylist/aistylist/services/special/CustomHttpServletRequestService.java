@@ -23,16 +23,25 @@ public class CustomHttpServletRequestService {
             return null;
         }
         TokenPair tokenPair = new TokenPair();
+        String accessToken = null;
+        String refreshToken = null;
+        
         for (var cookie : cookies) {
             if (cookie.getName().equals("refreshToken")) {
-                tokenPair.setRefreshToken(cookie.getValue());
+                refreshToken = cookie.getValue();
             } else if (cookie.getName().equals("accessToken")) {
-                tokenPair.setAccessToken(cookie.getValue());
+                accessToken = cookie.getValue();
             }
         }
-
-        return tokenPair;
-
+        
+        // Only return TokenPair if we have at least an access token
+        if (accessToken != null && !accessToken.trim().isEmpty()) {
+            tokenPair.setAccessToken(accessToken);
+            tokenPair.setRefreshToken(refreshToken);
+            return tokenPair;
+        }
+        
+        return null;
     }
     public String extractAccessTokenFromRequest(HttpServletRequest request){
         TokenPair tokenPair = extractTokenPairFromRequestCookie(request);
@@ -51,12 +60,19 @@ public class CustomHttpServletRequestService {
 
     public UserJpa getCurrentlyLoggedInUser(HttpServletRequest request){
         TokenPair tokenPair = extractTokenPairFromRequestCookie(request);
-        if (tokenPair == null) {
+        if (tokenPair == null || tokenPair.getAccessToken() == null || tokenPair.getAccessToken().trim().isEmpty()) {
             return null;
         }
-        String email = jwtService.extractUsernameFromToken(tokenPair.getAccessToken());
-        return userJpaRepo.findByEmail(email).orElse(null);
-
+        try {
+            String email = jwtService.extractUsernameFromToken(tokenPair.getAccessToken());
+            if (email == null || email.trim().isEmpty()) {
+                return null;
+            }
+            return userJpaRepo.findByEmail(email).orElse(null);
+        } catch (Exception e) {
+            System.err.println("Error extracting user from token: " + e.getMessage());
+            return null;
+        }
     }
     
 

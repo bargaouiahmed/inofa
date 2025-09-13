@@ -63,12 +63,13 @@
                     Outfit Analyzer
                 </button>
                 <button 
-                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
-                    Virtual Try-On (Coming Soon)
+                    (click)="setActiveTab('color-harmony')" 
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors ' + (activeTab === 'color-harmony' ? 'active' : '')">
+                    Color Harmony
                 </button>
                 <button 
                     [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
-                    Color Harmony (Coming Soon)
+                    Virtual Try-On (Coming Soon)
                 </button>
                 <button 
                     [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
@@ -85,8 +86,15 @@
                     </div>
                 }
                 
+                <!-- Color Harmony Tool -->
+                @if (activeTab === 'color-harmony') {
+                    <div class="ai-tool-content">
+                        <app-color-harmony></app-color-harmony>
+                    </div>
+                }
+                
                 <!-- Placeholder for other tools -->
-                @if (activeTab !== 'rate-outfit') {
+                @if (activeTab !== 'rate-outfit' && activeTab !== 'color-harmony') {
                     <div class="ai-tool-content text-center py-12">
                         <div class="glass-effect rounded-lg p-8 max-w-md mx-auto">
                             <h3 class="text-2xl font-bold text-white mb-4">Coming Soon</h3>

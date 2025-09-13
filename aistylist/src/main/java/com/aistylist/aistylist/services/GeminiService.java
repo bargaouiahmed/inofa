@@ -8,7 +8,7 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
-
+import com.aistylist.aistylist.dto.ColorsCoherenceRequest;
 import lombok.AllArgsConstructor;
 
 @Service
@@ -40,6 +40,27 @@ public class GeminiService {
             return response;
         } catch (Exception e) {
             throw new RuntimeException("Failed to rate outfit: " + e.getMessage());
+        }
+    }
+    public String rateColorCoherenceByGemini(ColorsCoherenceRequest request){
+        try {
+            // Create headers for application/json
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+
+            HttpEntity<ColorsCoherenceRequest> requestEntity = 
+                new HttpEntity<>(request, headers);
+
+            // Make the POST request with proper URL scheme
+            String response = restTemplate.postForObject(
+                "http://localhost:8000/gemini/rate-color-coherence", 
+                requestEntity, 
+                String.class
+
+            );
+            return response;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to rate color coherence: " + e.getMessage());
         }
     }
 }

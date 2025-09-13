@@ -4,9 +4,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
-
+import org.springframework.web.bind.annotation.RequestBody;
 import com.aistylist.aistylist.services.GeminiService;
-
+import com.aistylist.aistylist.dto.ColorsCoherenceRequest;
 import lombok.AllArgsConstructor;
 
 @RestController
@@ -19,6 +19,11 @@ public class AiController {
     @PostMapping("/rate-outfit")
     public String rateOutfit(MultipartFile image) {
         return geminiService.rateOutfitByGemini(image);
+    }
+
+    @PostMapping("/rate-color-coherence")
+    public String rateColorCoherence(@RequestBody ColorsCoherenceRequest request) {
+        return geminiService.rateColorCoherenceByGemini(request);
     }
 
 }

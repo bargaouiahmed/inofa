@@ -1,0 +1,18 @@
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.loader {
+    animation: spin 1s linear infinite;
+}
+
+/* Color chip hover effects */
+.color-chip {
+    position: relative;
+    display: inline-block;
+}
+
+.color-chip .remove-btn {
+    transition: opacity 0.2s ease;
+}
