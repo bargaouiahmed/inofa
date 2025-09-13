@@ -1,0 +1,52 @@
+<!-- AI Stylist Suite Section -->
+<section class="min-h-screen pt-32 pb-16 px-4">
+    <div class="container mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-bold text-white">AI Stylist Suite</h2>
+            <p class="text-lg text-gray-400 mt-2">Test colors, analyze outfits, and visualize clothing on AI models.</p>
+        </div>
+
+        <div class="glass-effect rounded-2xl p-4 md:p-8">
+            <!-- Tabs -->
+            <div class="flex flex-wrap justify-center border-b border-white/10 mb-8">
+                <button 
+                    (click)="setActiveTab('rate-outfit')" 
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors ' + (activeTab === 'rate-outfit' ? 'active' : '')">
+                    Outfit Analyzer
+                </button>
+                <button 
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
+                    Virtual Try-On (Coming Soon)
+                </button>
+                <button 
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
+                    Color Harmony (Coming Soon)
+                </button>
+                <button 
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
+                    AI Fashion Stylist (Coming Soon)
+                </button>
+            </div>
+
+            <!-- Tab Content -->
+            <div>
+                <!-- Rate Outfit Tool -->
+                @if (activeTab === 'rate-outfit') {
+                    <div class="ai-tool-content">
+                        <app-rate-outfit></app-rate-outfit>
+                    </div>
+                }
+                
+                <!-- Placeholder for other tools -->
+                @if (activeTab !== 'rate-outfit') {
+                    <div class="ai-tool-content text-center py-12">
+                        <div class="glass-effect rounded-lg p-8 max-w-md mx-auto">
+                            <h3 class="text-2xl font-bold text-white mb-4">Coming Soon</h3>
+                            <p class="text-gray-400">This feature is currently under development. Stay tuned for exciting AI-powered fashion tools!</p>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
