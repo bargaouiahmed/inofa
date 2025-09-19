@@ -14,12 +14,12 @@
         />
         
         <div 
-            class="mb-4 cursor-pointer"
+            class="upload-zone mb-4 cursor-pointer w-full rounded-lg"
             (click)="fileInput.click()"
             (dragover)="onDragOver($event)"
             (dragleave)="onDragLeave($event)"
             (drop)="onDrop($event)"
-            [class]="'w-full rounded-lg transition-all duration-300 ' + (isDragOver() ? 'border-2 border-indigo-500 bg-indigo-500/10' : 'border-2 border-dashed border-white/20 bg-white/5')"
+            [class.drag-over]="isDragOver()"
         >
             @if (selectedFile()) {
                 <img 
@@ -50,7 +50,7 @@
         <button 
             type="submit" 
             [disabled]="!selectedFile() || isAnalyzing()"
-            class="w-full bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-bold py-2.5 px-4 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+            class="analyze-btn w-full font-bold py-2.5 px-4 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
         >
             @if (isAnalyzing()) {
                 <span class="flex items-center justify-center">
@@ -67,7 +67,7 @@
         <div class="mt-6 max-w-2xl mx-auto">
             @if (analysisScore() !== null) {
                 <div class="text-center mb-4">
-                    <div class="relative w-24 h-24 mx-auto score-circle">
+                    <div class="score-circle relative w-24 h-24 mx-auto">
                         <svg class="w-full h-full" viewBox="0 0 100 100">
                             <circle class="text-gray-700" stroke-width="8" stroke="currentColor" fill="transparent" r="45" cx="50" cy="50" />
                             <circle 
@@ -91,11 +91,11 @@
                 </div>
             }
             
-            <div class="p-6 bg-white/5 rounded-lg text-gray-300 analysis-result" [innerHTML]="getFormattedAnalysis()"></div>
+            <div class="analysis-container p-6 rounded-lg text-gray-300 analysis-result" [innerHTML]="getFormattedAnalysis()"></div>
             
             <div class="mt-4 text-center">
                 <button 
-                    class="bg-white/10 text-white font-semibold px-5 py-2 rounded-full hover:bg-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" 
+                    class="accent-taupe font-semibold px-5 py-2 rounded-full hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed" 
                     disabled
                 >
                     Export as PDF

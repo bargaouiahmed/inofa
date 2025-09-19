@@ -1,9 +1,49 @@
-/* Glassmorphism Effect */
+/* Glassmorphism Effect with secondary palette */
 .glass-effect {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(196, 160, 136, 0.08); /* Taupe transparency */
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(196, 160, 136, 0.15);
+}
+
+/* Upload zone styling */
+.upload-zone {
+    background: rgba(245, 240, 232, 0.05); /* Cream transparency */
+    border: 2px dashed rgba(196, 160, 136, 0.3); /* Taupe border */
+    transition: all 0.3s ease;
+}
+
+.upload-zone:hover {
+    background: rgba(212, 165, 165, 0.08); /* Dusty rose on hover */
+    border-color: rgba(212, 165, 165, 0.4);
+}
+
+.upload-zone.drag-over {
+    background: rgba(47, 79, 47, 0.1); /* Forest green when dragging */
+    border-color: #2F4F2F;
+}
+
+/* Analysis button styling */
+.analyze-btn {
+    background: linear-gradient(135deg, #2F4F2F, #5D4037); /* Forest green to dark brown */
+    color: #F5F0E8; /* Cream text */
+    transition: all 0.3s ease;
+}
+
+.analyze-btn:hover {
+    background: linear-gradient(135deg, #5D4037, #2F4F2F); /* Reversed gradient */
+    transform: translateY(-1px);
+}
+
+/* Analysis results container */
+.analysis-container {
+    background: rgba(245, 240, 232, 0.1); /* Cream background */
+    border: 1px solid rgba(196, 160, 136, 0.2); /* Taupe border */
+}
+
+/* Score circle with secondary palette accent */
+.score-circle {
+    background: radial-gradient(circle, rgba(212, 165, 165, 0.1), transparent);
 }
 
 /* Analysis result formatting */

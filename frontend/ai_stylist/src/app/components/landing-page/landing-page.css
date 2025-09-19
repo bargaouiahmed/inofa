@@ -4,10 +4,47 @@ body {
     background-color: #111827;
 }
 
-/* Glass effect for better browser compatibility */
+/* Glass effect with secondary palette */
 .glass-effect {
-    background: rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(196, 160, 136, 0.1); /* Taupe transparency */
+    border: 1px solid rgba(196, 160, 136, 0.2);
+}
+
+/* Secondary glass effect variations */
+.glass-effect-cream {
+    background: rgba(245, 240, 232, 0.08);
+    border: 1px solid rgba(245, 240, 232, 0.15);
+}
+
+.glass-effect-forest {
+    background: rgba(47, 79, 47, 0.15);
+    border: 1px solid rgba(47, 79, 47, 0.3);
+}
+
+/* Feature cards styling */
+.feature-card {
+    background: rgba(212, 165, 165, 0.1); /* Dusty rose */
+    border: 1px solid rgba(212, 165, 165, 0.2);
+}
+
+.feature-card:hover {
+    background: rgba(196, 160, 136, 0.15); /* Taupe on hover */
+    border-color: rgba(196, 160, 136, 0.3);
+}
+
+/* Pricing card accents */
+.pricing-accent {
+    background: linear-gradient(135deg, #C4A088, #D4A5A5); /* Taupe to dusty rose */
+}
+
+/* Button variations */
+.btn-secondary-palette {
+    background: linear-gradient(135deg, #2F4F2F, #5D4037); /* Forest green to dark brown */
+    color: #F5F0E8; /* Cream text */
+}
+
+.btn-secondary-palette:hover {
+    background: linear-gradient(135deg, #5D4037, #2F4F2F); /* Reversed gradient on hover */
 }
 
 /* Scroll animation */

@@ -1,23 +1,42 @@
-/* Glassmorphism Effect */
+/* Glassmorphism Effect with secondary palette */
 .glass-effect {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(196, 160, 136, 0.1); /* Taupe transparency */
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(196, 160, 136, 0.2);
 }
 
-/* Tab active state */
+/* Tab active state with secondary colors */
 .ai-tool-tab.active {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: white;
+    background-color: #C4A088; /* Taupe */
+    color: #1f2937;
+    border: 1px solid #D4A5A5; /* Dusty rose border */
 }
 
 .ai-tool-tab {
     transition: all 0.3s ease;
+    color: #9B9B9B; /* Gray from palette */
 }
 
 .ai-tool-tab:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(212, 165, 165, 0.15); /* Dusty rose hover */
+    color: #F5F0E8; /* Cream text on hover */
+}
+
+/* Welcome section styling */
+.user-avatar-gradient {
+    background: linear-gradient(135deg, #D4A5A5, #C4A088); /* Dusty rose to taupe */
+}
+
+/* Logout button styling */
+.logout-btn {
+    background-color: #2F4F2F; /* Forest green */
+    color: #F5F0E8; /* Cream text */
+    border: 1px solid #5D4037; /* Dark brown border */
+}
+
+.logout-btn:hover {
+    background-color: #5D4037; /* Dark brown on hover */
 }
 
 /* Dark background for the entire component */
