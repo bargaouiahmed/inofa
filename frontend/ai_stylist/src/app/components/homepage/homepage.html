@@ -1,9 +1,9 @@
 <!-- User Welcome Header -->
-<section class="pt-20 pb-4 px-4">
+<section class="welcome-section pt-20 pb-4 px-4 rounded-3xl mx-4 mt-4">
     <div class="container mx-auto">
         <div class="flex justify-between items-center">
             <!-- Welcome Message -->
-            <div class="flex items-center space-x-3">
+            <div class="flex items-center space-x-3 slide-in-left">
                 @if (isLoadingUser()) {
                     <div class="animate-pulse flex items-center space-x-3">
                         <div class="h-10 w-10 bg-gray-700 rounded-full"></div>
@@ -11,13 +11,13 @@
                     </div>
                 } @else {
                     <div class="flex items-center space-x-3">
-                        <div class="h-10 w-10 user-avatar-gradient rounded-full flex items-center justify-center">
-                            <span class="text-white font-bold text-lg">
+                        <div class="h-12 w-12 user-avatar-gradient rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">
                                 {{ getUserDisplayName().charAt(0).toUpperCase() }}
                             </span>
                         </div>
                         <div>
-                            <h1 class="text-2xl font-bold text-white">
+                            <h1 class="text-3xl font-bold text-white">
                                 Hello, {{ getUserDisplayName() }}! 👋
                             </h1>
                             <p class="text-gray-300 text-sm">Welcome back to your AI Stylist Suite</p>
@@ -30,7 +30,7 @@
             <button 
                 (click)="logout()"
                 [disabled]="isLoggingOut()"
-                class="logout-btn flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed font-semibold px-4 py-2 rounded-lg transition-colors"
+                class="logout-btn slide-in-right flex items-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed font-semibold px-6 py-3 rounded-xl transition-all duration-300"
             >
                 @if (isLoggingOut()) {
                     <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
@@ -49,36 +49,63 @@
 <!-- AI Stylist Suite Section -->
 <section class="pb-16 px-4">
     <div class="container mx-auto">
-        <div class="text-center mb-12">
-            <h2 class="text-4xl md:text-5xl font-bold text-white">AI Stylist Suite</h2>
-            <p class="text-lg text-gray-400 mt-2">Test colors, analyze outfits, and visualize clothing on AI models.</p>
+        <div class="text-center mb-12 slide-in-left">
+            <h2 class="text-5xl md:text-6xl font-bold text-white mb-4">
+                <span class="bg-gradient-to-r from-purple-400 to-purple-600 bg-clip-text text-transparent">AI Stylist</span> 
+                <span class="text-white">Suite</span>
+            </h2>
+            <p class="text-xl text-gray-300 mt-2">Test colors, analyze outfits, and visualize clothing on AI models.</p>
+            <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-purple-700 mx-auto mt-4 rounded-full"></div>
         </div>
 
-        <div class="glass-effect rounded-2xl p-4 md:p-8">
-            <!-- Tabs -->
-            <div class="flex flex-wrap justify-center border-b border-white/10 mb-8">
+        <div class="ai-tools-container rounded-3xl p-6 md:p-10 slide-in-right">
+            <!-- Enhanced Tabs -->
+            <div class="flex flex-wrap justify-center border-b border-white/10 mb-10 pb-2">
                 <button 
                     (click)="setActiveTab('rate-outfit')" 
-                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors ' + (activeTab === 'rate-outfit' ? 'active' : '')">
-                    Outfit Analyzer
+                    [class]="'ai-tool-tab px-6 py-4 text-sm font-semibold rounded-t-xl transition-all duration-300 mr-2 ' + (activeTab === 'rate-outfit' ? 'active' : '')">
+                    <span class="flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
+                        </svg>
+                        <span>Outfit Analyzer</span>
+                    </span>
                 </button>
                 <button 
                     (click)="setActiveTab('color-harmony')" 
-                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors ' + (activeTab === 'color-harmony' ? 'active' : '')">
-                    Color Harmony
+                    [class]="'ai-tool-tab px-6 py-4 text-sm font-semibold rounded-t-xl transition-all duration-300 mr-2 ' + (activeTab === 'color-harmony' ? 'active' : '')">
+                    <span class="flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a4 4 0 004-4V5z"></path>
+                        </svg>
+                        <span>Color Harmony</span>
+                    </span>
                 </button>
                 <button 
-                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
-                    Virtual Try-On (Coming Soon)
+                    [class]="'ai-tool-tab px-6 py-4 text-sm font-semibold rounded-t-xl transition-all duration-300 opacity-50 cursor-not-allowed mr-2'">
+                    <span class="flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        <span>Virtual Try-On</span>
+                        <span class="text-xs bg-purple-500 px-2 py-1 rounded-full">Soon</span>
+                    </span>
                 </button>
                 <button 
-                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
-                    AI Fashion Stylist (Coming Soon)
+                    [class]="'ai-tool-tab px-6 py-4 text-sm font-semibold rounded-t-xl transition-all duration-300 opacity-50 cursor-not-allowed'">
+                    <span class="flex items-center space-x-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                        <span>AI Fashion Stylist</span>
+                        <span class="text-xs bg-purple-500 px-2 py-1 rounded-full">Soon</span>
+                    </span>
                 </button>
             </div>
 
             <!-- Tab Content -->
-            <div>
+            <div class="tab-content">
                 <!-- Rate Outfit Tool -->
                 @if (activeTab === 'rate-outfit') {
                     <div class="ai-tool-content">
