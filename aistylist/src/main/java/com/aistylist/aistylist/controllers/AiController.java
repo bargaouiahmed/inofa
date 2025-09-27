@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import com.aistylist.aistylist.services.GeminiService;
 import com.aistylist.aistylist.dto.ColorsCoherenceRequest;
 import lombok.AllArgsConstructor;
+import com.aistylist.aistylist.dto.VirtualTryOnRequest;
 
 @RestController
 @RequestMapping("/api/ai")
@@ -28,20 +29,8 @@ public class AiController {
     }
 
     @PostMapping("/virtual-try-on")
-    public String virtualTryOn(
-            @RequestParam("human_image") MultipartFile humanImage,
-            @RequestParam(value = "top_image", required = false) MultipartFile topImage,
-            @RequestParam(value = "bottom_image", required = false) MultipartFile bottomImage,
-            @RequestParam(value = "shoes_image", required = false) MultipartFile shoesImage,
-            @RequestParam(value = "accessories_image", required = false) MultipartFile accessoriesImage,
-            @RequestParam(value = "outerwear_image", required = false) MultipartFile outerwearImage,
-            @RequestParam(value = "style_preference", defaultValue = "photorealistic") String stylePreference,
-            @RequestParam(value = "background", defaultValue = "neutral studio background") String background
-    ) {
-        return geminiService.virtualTryOnByGemini(
-            humanImage, topImage, bottomImage, shoesImage, 
-            accessoriesImage, outerwearImage, stylePreference, background
-        );
+    public String virtualTryOn(@RequestBody VirtualTryOnRequest request) {
+        return geminiService.virtualTryOnByGemini(request);
     }
 
 }

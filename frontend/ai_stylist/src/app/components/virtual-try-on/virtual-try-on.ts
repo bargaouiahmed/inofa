@@ -14,49 +14,21 @@ export class VirtualTryOnComponent implements OnDestroy {
 
   // File upload signals
   humanImage = signal<File | null>(null);
-  topImage = signal<File | null>(null);
-  bottomImage = signal<File | null>(null);
-  shoesImage = signal<File | null>(null);
-  accessoriesImage = signal<File | null>(null);
-  outerwearImage = signal<File | null>(null);
+  productImage = signal<File | null>(null);
 
   // Preview URL signals
   humanImagePreview = signal<string | null>(null);
-  topImagePreview = signal<string | null>(null);
-  bottomImagePreview = signal<string | null>(null);
-  shoesImagePreview = signal<string | null>(null);
-  accessoriesImagePreview = signal<string | null>(null);
-  outerwearImagePreview = signal<string | null>(null);
+  productImagePreview = signal<string | null>(null);
 
   // UI state
   isGenerating = signal<boolean>(false);
   generatedImage = signal<string | null>(null);
-  stylePreference = signal<string>('photorealistic');
-  background = signal<string>('neutral studio background');
 
   // Drag and drop state
   dragOverStates = {
     human: signal<boolean>(false),
-    top: signal<boolean>(false),
-    bottom: signal<boolean>(false),
-    shoes: signal<boolean>(false),
-    accessories: signal<boolean>(false),
-    outerwear: signal<boolean>(false)
+    product: signal<boolean>(false)
   };
-
-  // Style options
-  styleOptions = [
-    { value: 'photorealistic', label: 'Photorealistic' },
-    { value: 'stylized', label: 'Stylized' },
-    { value: 'artistic', label: 'Artistic' }
-  ];
-
-  backgroundOptions = [
-    { value: 'neutral studio background', label: 'Studio Background' },
-    { value: 'white background', label: 'White Background' },
-    { value: 'outdoor setting', label: 'Outdoor Setting' },
-    { value: 'indoor setting', label: 'Indoor Setting' }
-  ];
 
   onFileSelected(event: Event, type: string) {
     const input = event.target as HTMLInputElement;
@@ -97,7 +69,6 @@ export class VirtualTryOnComponent implements OnDestroy {
     if (currentPreview) {
       URL.revokeObjectURL(currentPreview);
     }
-    
     // Create new blob URL
     const previewUrl = URL.createObjectURL(file);
     this.setImageAndPreview(file, previewUrl, type);
@@ -109,25 +80,9 @@ export class VirtualTryOnComponent implements OnDestroy {
         this.humanImage.set(file);
         this.humanImagePreview.set(previewUrl);
         break;
-      case 'top':
-        this.topImage.set(file);
-        this.topImagePreview.set(previewUrl);
-        break;
-      case 'bottom':
-        this.bottomImage.set(file);
-        this.bottomImagePreview.set(previewUrl);
-        break;
-      case 'shoes':
-        this.shoesImage.set(file);
-        this.shoesImagePreview.set(previewUrl);
-        break;
-      case 'accessories':
-        this.accessoriesImage.set(file);
-        this.accessoriesImagePreview.set(previewUrl);
-        break;
-      case 'outerwear':
-        this.outerwearImage.set(file);
-        this.outerwearImagePreview.set(previewUrl);
+      case 'product':
+        this.productImage.set(file);
+        this.productImagePreview.set(previewUrl);
         break;
     }
   }
@@ -135,11 +90,7 @@ export class VirtualTryOnComponent implements OnDestroy {
   private getPreviewUrl(type: string): string | null {
     switch (type) {
       case 'human': return this.humanImagePreview();
-      case 'top': return this.topImagePreview();
-      case 'bottom': return this.bottomImagePreview();
-      case 'shoes': return this.shoesImagePreview();
-      case 'accessories': return this.accessoriesImagePreview();
-      case 'outerwear': return this.outerwearImagePreview();
+      case 'product': return this.productImagePreview();
       default: return null;
     }
   }
@@ -154,35 +105,45 @@ export class VirtualTryOnComponent implements OnDestroy {
 
   async generateTryOn() {
     const humanImg = this.humanImage();
+    const productImg = this.productImage();
     if (!humanImg) {
       alert('Please upload a human image first.');
       return;
     }
-
-    // Check if at least one clothing item is selected
-    if (!this.topImage() && !this.bottomImage() && !this.shoesImage() && 
-        !this.accessoriesImage() && !this.outerwearImage()) {
-      alert('Please upload at least one clothing item.');
+    if (!productImg) {
+      alert('Please upload a product image.');
       return;
     }
-
     this.isGenerating.set(true);
     this.generatedImage.set(null);
-
     try {
-      const response = await this.aiService.virtualTryOn(
-        humanImg,
-        this.topImage() || undefined,
-        this.bottomImage() || undefined,
-        this.shoesImage() || undefined,
-        this.accessoriesImage() || undefined,
-        this.outerwearImage() || undefined,
-        this.stylePreference(),
-        this.background()
-      );
-
-      // Response is base64 image data
-      this.generatedImage.set(`data:image/jpeg;base64,${response}`);
+      // Helper to convert File to Base64
+      const fileToBase64 = (file: File): Promise<string> => {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const result = reader.result as string;
+            resolve(result.split(',')[1]); // Remove metadata
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      };
+      const humanBase64 = await fileToBase64(humanImg);
+      const productBase64 = await fileToBase64(productImg);
+      const response = await this.aiService.virtualTryOn(humanBase64, productBase64);
+      let base64Image: string | null = null;
+      try {
+        const parsed = typeof response === 'string' ? JSON.parse(response) : response;
+        base64Image = parsed?.try_on_image ?? null;
+      } catch {
+        base64Image = response as string;
+      }
+      if (base64Image) {
+        this.generatedImage.set(`data:image/jpeg;base64,${base64Image}`);
+      } else {
+        throw new Error('No image data found in response');
+      }
     } catch (error) {
       console.error('Virtual try-on failed:', error);
       alert('Sorry, something went wrong while generating the try-on. Please try again.');
@@ -193,50 +154,24 @@ export class VirtualTryOnComponent implements OnDestroy {
 
   resetAll() {
     // Clean up all blob URLs
-    ['human', 'top', 'bottom', 'shoes', 'accessories', 'outerwear'].forEach(type => {
+    ['human', 'product'].forEach(type => {
       const previewUrl = this.getPreviewUrl(type);
       if (previewUrl) {
         URL.revokeObjectURL(previewUrl);
       }
     });
-
     // Reset all signals
     this.humanImage.set(null);
-    this.topImage.set(null);
-    this.bottomImage.set(null);
-    this.shoesImage.set(null);
-    this.accessoriesImage.set(null);
-    this.outerwearImage.set(null);
-
+    this.productImage.set(null);
     this.humanImagePreview.set(null);
-    this.topImagePreview.set(null);
-    this.bottomImagePreview.set(null);
-    this.shoesImagePreview.set(null);
-    this.accessoriesImagePreview.set(null);
-    this.outerwearImagePreview.set(null);
-
+    this.productImagePreview.set(null);
     this.generatedImage.set(null);
-    this.stylePreference.set('photorealistic');
-    this.background.set('neutral studio background');
   }
 
-  onStylePreferenceChange(event: Event) {
-    const target = event.target as HTMLSelectElement;
-    if (target && target.value) {
-      this.stylePreference.set(target.value);
-    }
-  }
-
-  onBackgroundChange(event: Event) {
-    const target = event.target as HTMLSelectElement;
-    if (target && target.value) {
-      this.background.set(target.value);
-    }
-  }
 
   ngOnDestroy() {
     // Clean up all blob URLs when component is destroyed
-    ['human', 'top', 'bottom', 'shoes', 'accessories', 'outerwear'].forEach(type => {
+    ['human', 'product'].forEach(type => {
       const previewUrl = this.getPreviewUrl(type);
       if (previewUrl) {
         URL.revokeObjectURL(previewUrl);

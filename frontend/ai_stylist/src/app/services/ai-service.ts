@@ -48,43 +48,30 @@ export class AiService {
     }
   }
 
-  async virtualTryOn(
-    humanImage: File,
-    topImage?: File,
-    bottomImage?: File,
-    shoesImage?: File,
-    accessoriesImage?: File,
-    outerwearImage?: File,
-    stylePreference: string = 'photorealistic',
-    background: string = 'neutral studio background'
-  ) {
+  /**
+   * New virtualTryOn method
+   * @param humanImageBase64 Base64 string of the human image
+   * @param productImageBase64 Base64 string of the product image
+   * @returns Promise<string> - base64 string of the generated try-on image
+   */
+  async virtualTryOn(humanImageBase64: string, productImageBase64: string): Promise<string> {
     try {
-      const formData = new FormData();
-      
-      // Add required human image
-      formData.append('human_image', humanImage);
-      
-      // Add optional clothing images
-      if (topImage) formData.append('top_image', topImage);
-      if (bottomImage) formData.append('bottom_image', bottomImage);
-      if (shoesImage) formData.append('shoes_image', shoesImage);
-      if (accessoriesImage) formData.append('accessories_image', accessoriesImage);
-      if (outerwearImage) formData.append('outerwear_image', outerwearImage);
-      
-      // Add form parameters
-      formData.append('style_preference', stylePreference);
-      formData.append('background', background);
-
+      const payload = {
+        human_byte_string: humanImageBase64,
+        product_byte_string: productImageBase64
+      };
       const response = await firstValueFrom(
-        this.http.post(this.baseUrl + "virtual-try-on", formData, {
-          responseType: 'text' // Backend returns base64 string
+        this.http.post(this.baseUrl + "virtual-try-on", payload, {
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          responseType: "text"  // Backend returns base64 string
         })
       );
-      
-      console.log("Virtual try-on response received");
-      return response;
+      console.log("Virtual try-on response:", response);
+      return response as string;
     } catch (error) {
-      console.error("Error with virtual try-on:", error);
+      console.error("Error during virtual try-on:", error);
       throw error;
     }
   }

@@ -8,6 +8,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 public class VirtualTryOnRequest {
-    private String stylePreference = "photorealistic";
-    private String background = "neutral studio background";
+    private String human_byte_string; // base64 string
+    private String product_byte_string; // base64 string
 }
