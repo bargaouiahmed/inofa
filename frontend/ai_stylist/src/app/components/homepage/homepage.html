@@ -60,47 +60,26 @@
 
         <div class="ai-tools-container rounded-3xl p-6 md:p-10 slide-in-right">
             <!-- Enhanced Tabs -->
-            <div class="flex flex-wrap justify-center border-b border-white/10 mb-10 pb-2">
+                        <!-- Tabs -->
+            <div class="flex flex-wrap justify-center border-b border-white/10 mb-8">
                 <button 
                     (click)="setActiveTab('rate-outfit')" 
-                    [class]="'ai-tool-tab px-6 py-4 text-sm font-semibold rounded-t-xl transition-all duration-300 mr-2 ' + (activeTab === 'rate-outfit' ? 'active' : '')">
-                    <span class="flex items-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path>
-                        </svg>
-                        <span>Outfit Analyzer</span>
-                    </span>
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors ' + (activeTab === 'rate-outfit' ? 'active' : '')">
+                    Outfit Analyzer
                 </button>
                 <button 
                     (click)="setActiveTab('color-harmony')" 
-                    [class]="'ai-tool-tab px-6 py-4 text-sm font-semibold rounded-t-xl transition-all duration-300 mr-2 ' + (activeTab === 'color-harmony' ? 'active' : '')">
-                    <span class="flex items-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a4 4 0 004-4V5z"></path>
-                        </svg>
-                        <span>Color Harmony</span>
-                    </span>
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors ' + (activeTab === 'color-harmony' ? 'active' : '')">
+                    Color Harmony
                 </button>
                 <button 
-                    [class]="'ai-tool-tab px-6 py-4 text-sm font-semibold rounded-t-xl transition-all duration-300 opacity-50 cursor-not-allowed mr-2'">
-                    <span class="flex items-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                        </svg>
-                        <span>Virtual Try-On</span>
-                        <span class="text-xs bg-purple-500 px-2 py-1 rounded-full">Soon</span>
-                    </span>
+                    (click)="setActiveTab('virtual-try-on')" 
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors ' + (activeTab === 'virtual-try-on' ? 'active' : '')">
+                    Virtual Try-On
                 </button>
                 <button 
-                    [class]="'ai-tool-tab px-6 py-4 text-sm font-semibold rounded-t-xl transition-all duration-300 opacity-50 cursor-not-allowed'">
-                    <span class="flex items-center space-x-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-                        </svg>
-                        <span>AI Fashion Stylist</span>
-                        <span class="text-xs bg-purple-500 px-2 py-1 rounded-full">Soon</span>
-                    </span>
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
+                    AI Fashion Stylist (Coming Soon)
                 </button>
             </div>
 
@@ -120,8 +99,15 @@
                     </div>
                 }
                 
+                <!-- Virtual Try-On Tool -->
+                @if (activeTab === 'virtual-try-on') {
+                    <div class="ai-tool-content">
+                        <app-virtual-try-on></app-virtual-try-on>
+                    </div>
+                }
+                
                 <!-- Placeholder for other tools -->
-                @if (activeTab !== 'rate-outfit' && activeTab !== 'color-harmony') {
+                @if (activeTab !== 'rate-outfit' && activeTab !== 'color-harmony' && activeTab !== 'virtual-try-on') {
                     <div class="ai-tool-content text-center py-12">
                         <div class="glass-effect rounded-lg p-8 max-w-md mx-auto">
                             <h3 class="text-2xl font-bold text-white mb-4">Coming Soon</h3>

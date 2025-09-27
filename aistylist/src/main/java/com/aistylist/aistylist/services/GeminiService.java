@@ -63,4 +63,61 @@ public class GeminiService {
             throw new RuntimeException("Failed to rate color coherence: " + e.getMessage());
         }
     }
+
+    public String virtualTryOnByGemini(
+            MultipartFile humanImage,
+            MultipartFile topImage,
+            MultipartFile bottomImage, 
+            MultipartFile shoesImage,
+            MultipartFile accessoriesImage,
+            MultipartFile outerwearImage,
+            String stylePreference,
+            String background) {
+        try {
+            // Create headers for multipart/form-data
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+            // Create multipart body
+            MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
+            
+            // Add required human image
+            body.add("human_image", humanImage.getResource());
+            
+            // Add optional clothing images
+            if (topImage != null && !topImage.isEmpty()) {
+                body.add("top_image", topImage.getResource());
+            }
+            if (bottomImage != null && !bottomImage.isEmpty()) {
+                body.add("bottom_image", bottomImage.getResource());
+            }
+            if (shoesImage != null && !shoesImage.isEmpty()) {
+                body.add("shoes_image", shoesImage.getResource());
+            }
+            if (accessoriesImage != null && !accessoriesImage.isEmpty()) {
+                body.add("accessories_image", accessoriesImage.getResource());
+            }
+            if (outerwearImage != null && !outerwearImage.isEmpty()) {
+                body.add("outerwear_image", outerwearImage.getResource());
+            }
+            
+            // Add form parameters
+            body.add("style_preference", stylePreference != null ? stylePreference : "photorealistic");
+            body.add("background", background != null ? background : "neutral studio background");
+
+            HttpEntity<MultiValueMap<String, Object>> requestEntity = 
+                new HttpEntity<>(body, headers);
+
+            // Make the POST request to FastAPI
+            String response = restTemplate.postForObject(
+                "http://localhost:8000/gemini/virtual-try-on", 
+                requestEntity, 
+                String.class
+            );
+
+            return response;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to generate virtual try-on: " + e.getMessage());
+        }
+    }
 }

@@ -1,0 +1,242 @@
+<!-- Virtual Try-On Studio -->
+<div class="ai-tool-content">
+    <h3 class="text-2xl font-bold text-white text-center mb-4">Virtual Try-On Studio</h3>
+    <p class="text-center text-gray-400 mb-6 max-w-3xl mx-auto">Upload a person's photo and clothing items to create a realistic virtual try-on experience using AI.</p>
+    
+    <!-- Upload Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+        <!-- Human Image Upload -->
+        <div class="space-y-4">
+            <h4 class="text-lg font-semibold text-white">1. Upload Person's Photo</h4>
+            <input 
+                type="file" 
+                #humanFileInput
+                (change)="onFileSelected($event, 'human')" 
+                accept="image/*" 
+                class="hidden"
+            />
+            
+            <div 
+                class="cursor-pointer transition-all duration-300"
+                [class]="'w-full h-64 rounded-lg border-2 border-dashed flex items-center justify-center ' + 
+                         (dragOverStates.human() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+                (click)="humanFileInput.click()"
+                (dragover)="onDragOver($event, 'human')"
+                (dragleave)="onDragLeave($event, 'human')"
+                (drop)="onDrop($event, 'human')"
+            >
+                @if (humanImagePreview()) {
+                    <div class="relative w-full h-full">
+                        <img 
+                            [src]="humanImagePreview()!" 
+                            alt="Human model" 
+                            class="w-full h-full object-cover rounded-lg"
+                        />
+                        <button 
+                            (click)="removeImage('human')"
+                            class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm hover:bg-red-600"
+                        >
+                            ×
+                        </button>
+                    </div>
+                } @else {
+                    <div class="text-center">
+                        <svg class="mx-auto h-12 w-12 text-gray-400 mb-4" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                            <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <p class="text-white/60 font-medium mb-1">
+                            @if (dragOverStates.human()) {
+                                Drop the person's photo here
+                            } @else {
+                                Click or drag person's photo
+                            }
+                        </p>
+                        <p class="text-xs text-gray-600">PNG, JPG up to 10MB</p>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Clothing Items Grid -->
+        <div class="space-y-4">
+            <h4 class="text-lg font-semibold text-white">2. Upload Clothing Items (Optional)</h4>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <!-- Top -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Top</label>
+                    <input type="file" #topFileInput (change)="onFileSelected($event, 'top')" accept="image/*" class="hidden" />
+                    <div 
+                        class="cursor-pointer transition-all duration-300"
+                        [class]="'w-full h-24 rounded-lg border border-dashed flex items-center justify-center ' + 
+                                 (dragOverStates.top() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+                        (click)="topFileInput.click()"
+                        (dragover)="onDragOver($event, 'top')"
+                        (dragleave)="onDragLeave($event, 'top')"
+                        (drop)="onDrop($event, 'top')"
+                    >
+                        @if (topImagePreview()) {
+                            <div class="relative w-full h-full">
+                                <img [src]="topImagePreview()!" alt="Top" class="w-full h-full object-cover rounded-lg" />
+                                <button (click)="removeImage('top')" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-xs">×</button>
+                            </div>
+                        } @else {
+                            <span class="text-xs text-gray-400">Upload Top</span>
+                        }
+                    </div>
+                </div>
+
+                <!-- Bottom -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Bottom</label>
+                    <input type="file" #bottomFileInput (change)="onFileSelected($event, 'bottom')" accept="image/*" class="hidden" />
+                    <div 
+                        class="cursor-pointer transition-all duration-300"
+                        [class]="'w-full h-24 rounded-lg border border-dashed flex items-center justify-center ' + 
+                                 (dragOverStates.bottom() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+                        (click)="bottomFileInput.click()"
+                        (dragover)="onDragOver($event, 'bottom')"
+                        (dragleave)="onDragLeave($event, 'bottom')"
+                        (drop)="onDrop($event, 'bottom')"
+                    >
+                        @if (bottomImagePreview()) {
+                            <div class="relative w-full h-full">
+                                <img [src]="bottomImagePreview()!" alt="Bottom" class="w-full h-full object-cover rounded-lg" />
+                                <button (click)="removeImage('bottom')" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-xs">×</button>
+                            </div>
+                        } @else {
+                            <span class="text-xs text-gray-400">Upload Bottom</span>
+                        }
+                    </div>
+                </div>
+
+                <!-- Shoes -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Shoes</label>
+                    <input type="file" #shoesFileInput (change)="onFileSelected($event, 'shoes')" accept="image/*" class="hidden" />
+                    <div 
+                        class="cursor-pointer transition-all duration-300"
+                        [class]="'w-full h-24 rounded-lg border border-dashed flex items-center justify-center ' + 
+                                 (dragOverStates.shoes() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+                        (click)="shoesFileInput.click()"
+                        (dragover)="onDragOver($event, 'shoes')"
+                        (dragleave)="onDragLeave($event, 'shoes')"
+                        (drop)="onDrop($event, 'shoes')"
+                    >
+                        @if (shoesImagePreview()) {
+                            <div class="relative w-full h-full">
+                                <img [src]="shoesImagePreview()!" alt="Shoes" class="w-full h-full object-cover rounded-lg" />
+                                <button (click)="removeImage('shoes')" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-xs">×</button>
+                            </div>
+                        } @else {
+                            <span class="text-xs text-gray-400">Upload Shoes</span>
+                        }
+                    </div>
+                </div>
+
+                <!-- Accessories -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-300 mb-1">Accessories</label>
+                    <input type="file" #accessoriesFileInput (change)="onFileSelected($event, 'accessories')" accept="image/*" class="hidden" />
+                    <div 
+                        class="cursor-pointer transition-all duration-300"
+                        [class]="'w-full h-24 rounded-lg border border-dashed flex items-center justify-center ' + 
+                                 (dragOverStates.accessories() ? 'border-indigo-500 bg-indigo-500/10' : 'border-white/20 bg-white/5')"
+                        (click)="accessoriesFileInput.click()"
+                        (dragover)="onDragOver($event, 'accessories')"
+                        (dragleave)="onDragLeave($event, 'accessories')"
+                        (drop)="onDrop($event, 'accessories')"
+                    >
+                        @if (accessoriesImagePreview()) {
+                            <div class="relative w-full h-full">
+                                <img [src]="accessoriesImagePreview()!" alt="Accessories" class="w-full h-full object-cover rounded-lg" />
+                                <button (click)="removeImage('accessories')" class="absolute -top-1 -right-1 bg-red-500 text-white rounded-full w-4 h-4 flex items-center justify-center text-xs">×</button>
+                            </div>
+                        } @else {
+                            <span class="text-xs text-gray-400">Upload Accessories</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+        <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Style Preference</label>
+            <select 
+                [value]="stylePreference()"
+                (change)="onStylePreferenceChange($event)"
+                class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+                @for (option of styleOptions; track option.value) {
+                    <option [value]="option.value" class="bg-gray-800">{{ option.label }}</option>
+                }
+            </select>
+        </div>
+        
+        <div>
+            <label class="block text-sm font-medium text-gray-300 mb-2">Background</label>
+            <select 
+                [value]="background()"
+                (change)="onBackgroundChange($event)"
+                class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            >
+                @for (option of backgroundOptions; track option.value) {
+                    <option [value]="option.value" class="bg-gray-800">{{ option.label }}</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="flex gap-4 justify-center mb-8">
+        <button 
+            (click)="generateTryOn()"
+            [disabled]="!humanImage() || isGenerating()"
+            class="bg-gradient-to-r from-indigo-500 to-pink-500 text-white font-bold py-3 px-8 rounded-lg hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+            @if (isGenerating()) {
+                <span class="flex items-center">
+                    <div class="loader mr-2" style="width: 20px; height: 20px; border: 2px solid #f3f3f3; border-top: 2px solid #ffffff; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                    Generating...
+                </span>
+            } @else {
+                Generate Try-On
+            }
+        </button>
+        
+        <button 
+            (click)="resetAll()"
+            class="bg-white/10 text-white font-bold py-3 px-8 rounded-lg hover:bg-white/20 transition-colors"
+        >
+            Reset All
+        </button>
+    </div>
+
+    <!-- Generated Result -->
+    @if (generatedImage()) {
+        <div class="mt-8">
+            <h4 class="text-lg font-semibold text-white text-center mb-4">Generated Try-On Result</h4>
+            <div class="flex justify-center">
+                <div class="relative max-w-md">
+                    <img 
+                        [src]="generatedImage()!" 
+                        alt="Generated try-on result" 
+                        class="w-full rounded-lg shadow-2xl"
+                    />
+                    <div class="mt-4 text-center">
+                        <button 
+                            class="bg-white/10 text-white font-semibold px-5 py-2 rounded-full hover:bg-white/20 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" 
+                            disabled
+                        >
+                            Export as PDF
+                        </button>
+                        <p class="text-sm text-gray-500 mt-2">Saving to your account coming soon!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>
