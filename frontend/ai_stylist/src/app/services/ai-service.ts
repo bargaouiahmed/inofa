@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 export interface ColorsCoherenceRequest {
   colors: string[];
@@ -10,15 +11,16 @@ export interface ColorsCoherenceRequest {
   providedIn: 'root'
 })
 export class AiService {
-  private http:HttpClient; 
-  private baseUrl:string;
-  constructor(http:HttpClient){
+  private http: HttpClient; 
+  private baseUrl: string;
+  
+  constructor(http: HttpClient) {
     this.http = http;
-    this.baseUrl = "http://localhost:8080/api/ai/";
+    this.baseUrl = `${environment.apiBaseUrl}/ai/`;
   }
 
-  async rateOutfit(formData:FormData){
-    try{
+  async rateOutfit(formData: FormData) {
+    try {
       const response = await firstValueFrom(this.http.post(this.baseUrl + "rate-outfit", formData));
       console.log("Rate outfit response:", response);
       return response;
@@ -28,8 +30,8 @@ export class AiService {
     }
   }
 
-  async rateColorCoherence(request: ColorsCoherenceRequest){
-    try{
+  async rateColorCoherence(request: ColorsCoherenceRequest) {
+    try {
       const response = await firstValueFrom(
         this.http.post(this.baseUrl + "rate-color-coherence", request, {
           headers: {
@@ -42,6 +44,34 @@ export class AiService {
       return response;
     } catch (error) {
       console.error("Error rating color coherence:", error);
+      throw error;
+    }
+  }
+
+  /**
+   * New virtualTryOn method
+   * @param humanImageBase64 Base64 string of the human image
+   * @param productImageBase64 Base64 string of the product image
+   * @returns Promise<string> - base64 string of the generated try-on image
+   */
+  async virtualTryOn(humanImageBase64: string, productImageBase64: string): Promise<string> {
+    try {
+      const payload = {
+        human_byte_string: humanImageBase64,
+        product_byte_string: productImageBase64
+      };
+      const response = await firstValueFrom(
+        this.http.post(this.baseUrl + "virtual-try-on", payload, {
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          responseType: "text"  // Backend returns base64 string
+        })
+      );
+      console.log("Virtual try-on response:", response);
+      return response as string;
+    } catch (error) {
+      console.error("Error during virtual try-on:", error);
       throw error;
     }
   }

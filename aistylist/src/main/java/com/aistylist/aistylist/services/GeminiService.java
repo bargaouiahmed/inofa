@@ -9,13 +9,21 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
 import com.aistylist.aistylist.dto.ColorsCoherenceRequest;
+import com.aistylist.aistylist.dto.VirtualTryOnRequest;
+
 import lombok.AllArgsConstructor;
+import lombok.RequiredArgsConstructor;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 
 @Service
-@AllArgsConstructor
+@RequiredArgsConstructor
 public class GeminiService {
-
+    @Autowired
     private final RestTemplate restTemplate;
+    @Value("${python.api.url.development}") //change this line to .production and it'll automatically switch to production url when deployed
+    private String pythonApiUrl;
 
     public String rateOutfitByGemini(MultipartFile image) {
         try {
@@ -30,9 +38,9 @@ public class GeminiService {
             HttpEntity<MultiValueMap<String, Object>> requestEntity = 
                 new HttpEntity<>(body, headers);
 
-            // Make the POST request with proper URL scheme
+            // Use pythonApiUrl for the request
             String response = restTemplate.postForObject(
-                "http://localhost:8000/gemini/rate-outfit", 
+                pythonApiUrl + "/gemini/rate-outfit", 
                 requestEntity, 
                 String.class
             );
@@ -42,7 +50,8 @@ public class GeminiService {
             throw new RuntimeException("Failed to rate outfit: " + e.getMessage());
         }
     }
-    public String rateColorCoherenceByGemini(ColorsCoherenceRequest request){
+
+    public String rateColorCoherenceByGemini(ColorsCoherenceRequest request) {
         try {
             // Create headers for application/json
             HttpHeaders headers = new HttpHeaders();
@@ -51,16 +60,38 @@ public class GeminiService {
             HttpEntity<ColorsCoherenceRequest> requestEntity = 
                 new HttpEntity<>(request, headers);
 
-            // Make the POST request with proper URL scheme
+            // Use pythonApiUrl for the request
             String response = restTemplate.postForObject(
-                "http://localhost:8000/gemini/rate-color-coherence", 
+                pythonApiUrl + "/gemini/rate-color-coherence", 
                 requestEntity, 
                 String.class
-
             );
+
             return response;
         } catch (Exception e) {
             throw new RuntimeException("Failed to rate color coherence: " + e.getMessage());
+        }
+    }
+
+/*This receives a request containing two byte strings representing two images and proxies them to the python api
+for it to call the vertex virtual try on api and return the results as dict {"try_on_image":BYTE_STRING} */
+    public String virtualTryOnByGemini(VirtualTryOnRequest request) {
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+
+            HttpEntity<VirtualTryOnRequest> requestEntity = new HttpEntity<>(request, headers);
+
+            // Use pythonApiUrl for the request
+            String response = restTemplate.postForObject(
+                pythonApiUrl + "/gemini/virtual-try-on",
+                requestEntity,
+                String.class
+            );
+
+            return response;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to perform virtual try-on: " + e.getMessage());
         }
     }
 }

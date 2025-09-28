@@ -1,4 +1,5 @@
 from fastapi import FastAPI, File, UploadFile, Form, HTTPException
+from fastapi.responses import Response
 from google import genai
 from dotenv import load_dotenv
 import os
@@ -6,15 +7,22 @@ from google.genai import types as genai_types
 from PIL import Image
 import io
 import base64
+import requests
+import json
+import logging
 
 from pydantic import BaseModel
+from typing import Optional
+from io import BytesIO
 
 load_dotenv()
 
 app = FastAPI()
-API_KEY = os.getenv("API_KEY")
-client = genai.Client(api_key=API_KEY)
+# API_KEY = os.getenv("API_KEY")
+GOOGLE_CLOUD_PROJECT = os.getenv("GOOGLE_CLOUD_PROJECT")  # Add your project ID
+GOOGLE_CLOUD_REGION = os.getenv("GOOGLE_CLOUD_REGION", "us-central1")  # Add your region
 
+client = genai.Client()
 @app.post("/gemini/rate-outfit")
 async def rate_outfit(image: UploadFile = File(...)):
     prompt = """You are an expert fashion consultant and stylist with deep knowledge of modern fashion trends, color theory, and style principles. Analyze the outfit in the uploaded image and provide a comprehensive assessment.
@@ -90,6 +98,7 @@ Be objective, honest, and constructive in your feedback. Use professional fashio
             model="gemini-2.5-flash",  # Fixed: Use existing model
             contents=[
                 {
+                    "role":"user",
                     "parts": [
                         {"text": prompt},
                         {
@@ -174,7 +183,9 @@ Be precise, honest, and constructive. Use professional color and fashion termino
             model="gemini-2.5-flash",
             contents=[
                 {
+                    "role":"user",
                     "parts": [
+                        
                         {"text": prompt}
                     ]
                 }
@@ -189,6 +200,83 @@ Be precise, honest, and constructive. Use professional color and fashion termino
             detail=f"Error processing color coherence with AI: {str(e)}"
         )
 
+class VirtualTryOnRequestForHuman(BaseModel):
+    human_byte_string: str  # Base64-encoded human image
+    product_byte_string:str
+    
+    
+    
+    
+
+@app.post("/gemini/virtual-try-on")
+async def virtual_try_on_human_provided(request: VirtualTryOnRequestForHuman):
+    from google.genai.types import RecontextImageSource,ProductImage,Image as GenaiImage
+    import tempfile
+    import os
+    try:
+        # Decode base64 strings to bytes
+        human_image_bytes = base64.b64decode(request.human_byte_string)
+        product_image_bytes = base64.b64decode(request.product_byte_string)
+        
+        # Validate both images using Pillow
+        pil_human_image = Image.open(io.BytesIO(human_image_bytes))
+        pil_product_image = Image.open(io.BytesIO(product_image_bytes))
+        pil_human_image.verify()
+        pil_product_image.verify()
+        pil_human_image = Image.open(io.BytesIO(human_image_bytes))
+        pil_product_image = Image.open(io.BytesIO(product_image_bytes))
+        if pil_human_image.format not in ["JPEG", "PNG", "WEBP"]:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unsupported human image format: {pil_human_image.format}. Only JPEG, PNG, and WEBP are supported."
+            )
+        if pil_product_image.format not in ["JPEG", "PNG", "WEBP"]:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Unsupported product image format: {pil_product_image.format}. Only JPEG, PNG, and WEBP are supported."
+            )
+
+        # Save images to temp files
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as human_tmp:
+            human_tmp.write(human_image_bytes)
+            human_tmp.flush()
+            human_image_path = human_tmp.name
+        with tempfile.NamedTemporaryFile(suffix=".png", delete=False) as product_tmp:
+            product_tmp.write(product_image_bytes)
+            product_tmp.flush()
+            product_image_path = product_tmp.name
+        try:
+            person_image = GenaiImage.from_file(location=human_image_path)
+            product_image = ProductImage(product_image=GenaiImage.from_file(location=product_image_path))
+            response = client.models.recontext_image(
+                model="virtual-try-on-preview-08-04",
+                source=RecontextImageSource(
+                    person_image=person_image,
+                    product_images=[product_image],
+                ),
+                config={"person_generation": "ALLOW_ALL"}
+            )
+            response.generated_images[0].image.save("output.png")
+            with open("output.png", "rb") as f:
+                response_b64 = base64.b64encode(f.read()).decode('utf-8')
+                os.remove("output.png")
+            return {"try_on_image": response_b64}
+        finally:
+            os.remove(human_image_path)
+            os.remove(product_image_path)
+    except Exception as e:
+        logging.error(
+            f"Error in virtual try-on: {str(e)} | Human image bytes length: {len(request.human_byte_string)} | Product image bytes length: {len(request.product_byte_string)}",
+            exc_info=True
+        )
+        with open("debug_human_image.jpg", "wb") as f:
+            f.write(human_image_bytes)
+        print(f"Error in virtual try-on: {str(e)}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Error processing virtual try-on with AI: {str(e)}"
+        )
+        
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000, reload=True)
