@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { RateOutfit } from '../rate-outfit/rate-outfit';
 import { ColorHarmonyComponent } from '../color-harmony/color-harmony';
 import { VirtualTryOnComponent } from '../virtual-try-on/virtual-try-on';
+import { AiStylist } from '../ai-stylist/ai-stylist';
 import { Authservice } from '../../services/authservice';
 import { CommonModule } from '@angular/common';
 
@@ -15,7 +16,7 @@ interface User {
 @Component({
   selector: 'app-homepage',
   standalone: true,
-  imports: [RateOutfit, ColorHarmonyComponent, VirtualTryOnComponent, CommonModule],
+  imports: [RateOutfit, ColorHarmonyComponent, VirtualTryOnComponent, AiStylist, CommonModule],
   templateUrl: './homepage.html',
   styleUrl: './homepage.css'
 })

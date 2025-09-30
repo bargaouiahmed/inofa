@@ -8,6 +8,9 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.multipart.MultipartFile;
+
+import com.aistylist.aistylist.dto.AiStylistRequest;
+import com.aistylist.aistylist.dto.AiStylistResponse;
 import com.aistylist.aistylist.dto.ColorsCoherenceRequest;
 import com.aistylist.aistylist.dto.VirtualTryOnRequest;
 
@@ -94,4 +97,25 @@ for it to call the vertex virtual try on api and return the results as dict {"tr
             throw new RuntimeException("Failed to perform virtual try-on: " + e.getMessage());
         }
     }
+
+    public AiStylistResponse aiStylistByGemini(AiStylistRequest request){
+        try {
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_JSON);
+
+            HttpEntity<AiStylistRequest> requestEntity = new HttpEntity<>(request, headers);
+
+            // Use pythonApiUrl for the request
+            AiStylistResponse response = restTemplate.postForObject(
+                pythonApiUrl + "/gemini/ai-stylist",
+                requestEntity,
+                AiStylistResponse.class
+            );
+
+            return response;
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to perform AI stylist operation: " + e.getMessage());
+        }
+
+    } 
 }

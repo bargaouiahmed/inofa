@@ -4,18 +4,12 @@
 
 ❯ Building...
 ✔ Building...
-Initial chunk files | Names         |  Raw size
-main.js             | main          | 304.92 kB | 
-styles.css          | styles        |  47.86 kB | 
-
-                    | Initial total | 352.77 kB
-
-Application bundle generation complete. [2.746 seconds]
+Application bundle generation failed. [2.299 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
 
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+    src/styles.css:1410:0:
+[37m      1410 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
            ╵ [32m~~~~~~~[0m
 
   This rule cannot come before an "@import" rule
@@ -25,23 +19,60 @@ Application bundle generation complete. [2.746 seconds]
         ╵ [32m^[0m
 
 
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS1472: 'catch' or 'finally' expected.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/ai-stylist/ai-stylist.ts:61:0:
+[37m      61 │ [32m}[37m
+         ╵ [32m^[0m
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS1005: '}' expected.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/ai-stylist/ai-stylist.ts:62:0:
+[37m      62 │ [32m[37m
+         ╵ [32m^[0m
+
+  The parser expected to find a '}' to match the '{' token here.
+
+    src/app/components/ai-stylist/ai-stylist.ts:46:8:
+[37m      46 │     try [32m{[37m
+         ╵         [32m^[0m
+
+
 Watch mode enabled. Watching for file changes...
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names         |  Raw size
+main.js             | main          | 301.45 kB | 
+styles.css          | styles        |  48.10 kB | 
+
+                    | Initial total | 349.54 kB
+
+Application bundle generation complete. [1.154 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1410:0:
+[37m      1410 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
 NOTE: Raw file sizes do not reflect development server per-request transformations.
   ➜  Local:   http://localhost:4200/
 ❯ Changes detected. Rebuilding...
 ✔ Changes detected. Rebuilding...
-Initial chunk files | Names         |  Raw size
-main.js             | main          | 304.92 kB | 
-styles.css          | styles        |  47.86 kB | 
-
-                    | Initial total | 352.77 kB
-
-Application bundle generation complete. [1.417 seconds]
+Application bundle generation failed. [0.289 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
 
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
            ╵ [32m~~~~~~~[0m
 
   This rule cannot come before an "@import" rule
@@ -49,16 +80,29 @@ Application bundle generation complete. [1.417 seconds]
     src/styles.css:4:0:
 [37m      4 │ [32m[37m@layer theme {
         ╵ [32m^[0m
+
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'.[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/ai-stylist/ai-stylist.html:14:22:
+[37m      14 │ ...  <input type="text" [32m[(ngModel)]="occasion"[37m name="occasion" pla...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
+
+  Error occurs in the template of component AiStylist.
+
+    src/app/components/ai-stylist/ai-stylist.ts:9:15:
+[37m      9 │   templateUrl: [32m'./ai-stylist.html'[37m,
+        ╵                [32m~~~~~~~~~~~~~~~~~~~[0m
 
 
 ❯ Changes detected. Rebuilding...
 ✔ Changes detected. Rebuilding...
-Application bundle generation failed. [1.039 seconds]
+Application bundle generation failed. [0.228 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
 
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
            ╵ [32m~~~~~~~[0m
 
   This rule cannot come before an "@import" rule
@@ -68,201 +112,33 @@ Application bundle generation failed. [1.039 seconds]
         ╵ [32m^[0m
 
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mExpected identifier but found ";"[0m
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mNG8002: Can't bind to 'ngModel' since it isn't a known property of 'input'.[0m [1m[35m[plugin angular-compiler][0m
 
-    src/app/services/ai-service.ts:59:28:
-[37m      59 │             return response.[32m;[37m
-         ╵                             [32m^[0m
+    src/app/components/ai-stylist/ai-stylist.html:14:22:
+[37m      14 │ ...  <input type="text" [32m[(ngModel)]="occasion"[37m name="occasion" pla...
+         ╵                         [32m~~~~~~~~~~~~~~~~~~~~~~[0m
 
+  Error occurs in the template of component AiStylist.
 
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS1003: Identifier expected.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/services/ai-service.ts:72:22:
-[37m      72 │       return response.[32m;[37m
-         ╵                       [32m^[0m
-
-
-❯ Changes detected. Rebuilding...
-✔ Changes detected. Rebuilding...
-Application bundle generation failed. [0.182 seconds]
-
-[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
-
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
-           ╵ [32m~~~~~~~[0m
-
-  This rule cannot come before an "@import" rule
-
-    src/styles.css:4:0:
-[37m      4 │ [32m[37m@layer theme {
-        ╵ [32m^[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'virtual_try_on' does not exist on type 'string'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/services/ai-service.ts:72:22:
-[37m      72 │       return response.[32mvirtual_try_on[37m;
-         ╵                       [32m~~~~~~~~~~~~~~[0m
-
-
-❯ Changes detected. Rebuilding...
-✔ Changes detected. Rebuilding...
-Application bundle generation failed. [0.288 seconds]
-
-[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
-
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
-           ╵ [32m~~~~~~~[0m
-
-  This rule cannot come before an "@import" rule
-
-    src/styles.css:4:0:
-[37m      4 │ [32m[37m@layer theme {
-        ╵ [32m^[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS7015: Element implicitly has an 'any' type because index expression is not of type 'number'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/services/ai-service.ts:72:22:
-[37m      72 │       return response[[32m"try_on_image"[37m];
-         ╵                       [32m~~~~~~~~~~~~~~[0m
+    src/app/components/ai-stylist/ai-stylist.ts:9:15:
+[37m      9 │   templateUrl: [32m'./ai-stylist.html'[37m,
+        ╵                [32m~~~~~~~~~~~~~~~~~~~[0m
 
 
 ❯ Changes detected. Rebuilding...
 ✔ Changes detected. Rebuilding...
 Initial chunk files | Names         |  Raw size
-main.js             | main          | 304.92 kB | 
-styles.css          | styles        |  47.86 kB | 
+main.js             | main          | 301.45 kB | 
+styles.css          | styles        |  49.02 kB | 
 
-                    | Initial total | 352.77 kB
+                    | Initial total | 350.47 kB
 
-Application bundle generation complete. [0.388 seconds]
-
-[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
-
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
-           ╵ [32m~~~~~~~[0m
-
-  This rule cannot come before an "@import" rule
-
-    src/styles.css:4:0:
-[37m      4 │ [32m[37m@layer theme {
-        ╵ [32m^[0m
-
-
-Page reload sent to client(s).
-❯ Changes detected. Rebuilding...
-✔ Changes detected. Rebuilding...
-Application bundle generation failed. [0.746 seconds]
+Application bundle generation complete. [0.279 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
 
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
-           ╵ [32m~~~~~~~[0m
-
-  This rule cannot come before an "@import" rule
-
-    src/styles.css:4:0:
-[37m      4 │ [32m[37m@layer theme {
-        ╵ [32m^[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'stylePreference' does not exist on type 'VirtualTryOnComponent'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/components/virtual-try-on/virtual-try-on.html:116:25:
-[37m      116 │                 [value]="[32mstylePreference[37m()"
-          ╵                          [32m~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component VirtualTryOnComponent.
-
-    src/app/components/virtual-try-on/virtual-try-on.ts:9:15:
-[37m      9 │   templateUrl: [32m'./virtual-try-on.html'[37m,
-        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'onStylePreferenceChange' does not exist on type 'VirtualTryOnComponent'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/components/virtual-try-on/virtual-try-on.html:117:26:
-[37m      117 │                 (change)="[32monStylePreferenceChange[37m($event)"
-          ╵                           [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component VirtualTryOnComponent.
-
-    src/app/components/virtual-try-on/virtual-try-on.ts:9:15:
-[37m      9 │   templateUrl: [32m'./virtual-try-on.html'[37m,
-        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'styleOptions' does not exist on type 'VirtualTryOnComponent'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/components/virtual-try-on/virtual-try-on.html:120:32:
-[37m      120 │                 @for (option of [32mstyleOptions[37m; track option.value) {
-          ╵                                 [32m~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component VirtualTryOnComponent.
-
-    src/app/components/virtual-try-on/virtual-try-on.ts:9:15:
-[37m      9 │   templateUrl: [32m'./virtual-try-on.html'[37m,
-        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'background' does not exist on type 'VirtualTryOnComponent'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/components/virtual-try-on/virtual-try-on.html:129:25:
-[37m      129 │                 [value]="[32mbackground[37m()"
-          ╵                          [32m~~~~~~~~~~[0m
-
-  Error occurs in the template of component VirtualTryOnComponent.
-
-    src/app/components/virtual-try-on/virtual-try-on.ts:9:15:
-[37m      9 │   templateUrl: [32m'./virtual-try-on.html'[37m,
-        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'onBackgroundChange' does not exist on type 'VirtualTryOnComponent'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/components/virtual-try-on/virtual-try-on.html:130:26:
-[37m      130 │                 (change)="[32monBackgroundChange[37m($event)"
-          ╵                           [32m~~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component VirtualTryOnComponent.
-
-    src/app/components/virtual-try-on/virtual-try-on.ts:9:15:
-[37m      9 │   templateUrl: [32m'./virtual-try-on.html'[37m,
-        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mTS2339: Property 'backgroundOptions' does not exist on type 'VirtualTryOnComponent'.[0m [1m[35m[plugin angular-compiler][0m
-
-    src/app/components/virtual-try-on/virtual-try-on.html:133:32:
-[37m      133 │ ...         @for (option of [32mbackgroundOptions[37m; track option.value) {
-          ╵                             [32m~~~~~~~~~~~~~~~~~[0m
-
-  Error occurs in the template of component VirtualTryOnComponent.
-
-    src/app/components/virtual-try-on/virtual-try-on.ts:9:15:
-[37m      9 │   templateUrl: [32m'./virtual-try-on.html'[37m,
-        ╵                [32m~~~~~~~~~~~~~~~~~~~~~~~[0m
-
-
-❯ Changes detected. Rebuilding...
-✔ Changes detected. Rebuilding...
-Initial chunk files | Names         |  Raw size
-main.js             | main          | 304.18 kB | 
-styles.css          | styles        |  47.86 kB | 
-
-                    | Initial total | 352.04 kB
-
-Application bundle generation complete. [0.236 seconds]
-
-[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
-
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
            ╵ [32m~~~~~~~[0m
 
   This rule cannot come before an "@import" rule
@@ -276,14 +152,126 @@ Page reload sent to client(s).
 ❯ Changes detected. Rebuilding...
 ✔ Changes detected. Rebuilding...
 Initial chunk files | Names |  Raw size
-main.js             | main  | 300.08 kB | 
+main.js             | main  | 323.32 kB | 
 
-Application bundle generation complete. [0.382 seconds]
+Application bundle generation complete. [0.427 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
 
-    src/styles.css:1399:0:
-[37m      1399 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mNG8113: AiStylist is not used within the template of Homepage[0m [1m[35m[plugin angular-compiler][0m
+
+    src/app/components/homepage/homepage.ts:19:70:
+[37m      19 │ ...HarmonyComponent, VirtualTryOnComponent, [32mAiStylist[37m, CommonModule],
+         ╵                                             [32m~~~~~~~~~[0m
+
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 322.68 kB | 
+
+Application bundle generation complete. [0.258 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 323.42 kB | 
+
+Application bundle generation complete. [0.259 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 324.18 kB | 
+
+Application bundle generation complete. [0.335 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 324.65 kB | 
+
+Application bundle generation complete. [0.337 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 324.81 kB | 
+
+Application bundle generation complete. [0.218 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
            ╵ [32m~~~~~~~[0m
 
   This rule cannot come before an "@import" rule
@@ -297,17 +285,62 @@ Component update sent to client(s).
 ❯ Changes detected. Rebuilding...
 ✔ Changes detected. Rebuilding...
 Initial chunk files | Names         |  Raw size
-main.js             | main          | 300.97 kB | 
-styles.css          | styles        |  48.15 kB | 
+main.js             | main          | 324.81 kB | 
+styles.css          | styles        |  49.02 kB | 
 
-                    | Initial total | 349.11 kB
+                    | Initial total | 373.83 kB
 
-Application bundle generation complete. [0.672 seconds]
+Application bundle generation complete. [0.311 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
 
-    src/styles.css:1413:0:
-[37m      1413 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names |  Raw size
+main.js             | main  | 325.07 kB | 
+
+Application bundle generation complete. [1.824 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1452:0:
+[37m      1452 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
+Page reload sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names         |  Raw size
+main.js             | main          | 325.12 kB | 
+styles.css          | styles        |  49.28 kB | 
+
+                    | Initial total | 374.40 kB
+
+Application bundle generation complete. [0.404 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1465:0:
+[37m      1465 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
            ╵ [32m~~~~~~~[0m
 
   This rule cannot come before an "@import" rule
@@ -321,18 +354,39 @@ Stylesheet update sent to client(s).
 Component update sent to client(s).
 ❯ Changes detected. Rebuilding...
 ✔ Changes detected. Rebuilding...
-Initial chunk files | Names         |  Raw size
-main.js             | main          | 300.97 kB | 
-styles.css          | styles        |  48.15 kB | 
+Initial chunk files | Names |  Raw size
+main.js             | main  | 325.62 kB | 
 
-                    | Initial total | 349.11 kB
-
-Application bundle generation complete. [0.917 seconds]
+Application bundle generation complete. [0.351 seconds]
 
 [33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
 
-    src/styles.css:1413:0:
-[37m      1413 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+    src/styles.css:1465:0:
+[37m      1465 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
+           ╵ [32m~~~~~~~[0m
+
+  This rule cannot come before an "@import" rule
+
+    src/styles.css:4:0:
+[37m      4 │ [32m[37m@layer theme {
+        ╵ [32m^[0m
+
+
+Component update sent to client(s).
+❯ Changes detected. Rebuilding...
+✔ Changes detected. Rebuilding...
+Initial chunk files | Names         |  Raw size
+main.js             | main          | 325.62 kB | 
+styles.css          | styles        |  49.28 kB | 
+
+                    | Initial total | 374.89 kB
+
+Application bundle generation complete. [0.276 seconds]
+
+[33m▲ [43;33m[[43;30mWARNING[43;33m][0m [1mAll "@import" rules must come first[0m [invalid-@import]
+
+    src/styles.css:1465:0:
+[37m      1465 │ [32m@import[37m url('https://fonts.googleapis.com/css2?family=Inter:wght...
            ╵ [32m~~~~~~~[0m
 
   This rule cannot come before an "@import" rule

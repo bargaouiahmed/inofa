@@ -78,8 +78,9 @@
                     Virtual Try-On
                 </button>
                 <button 
-                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors opacity-50 cursor-not-allowed'">
-                    AI Fashion Stylist (Coming Soon)
+                    (click)="setActiveTab('ai-stylist')"
+                    [class]="'ai-tool-tab px-4 py-3 text-gray-400 font-semibold rounded-t-lg transition-colors ' + (activeTab === 'ai-stylist' ? 'active' : '')">
+                    AI Fashion Stylist
                 </button>
             </div>
 
@@ -107,14 +108,11 @@
                 }
                 
                 <!-- Placeholder for other tools -->
-                @if (activeTab !== 'rate-outfit' && activeTab !== 'color-harmony' && activeTab !== 'virtual-try-on') {
-                    <div class="ai-tool-content text-center py-12">
-                        <div class="glass-effect rounded-lg p-8 max-w-md mx-auto">
-                            <h3 class="text-2xl font-bold text-white mb-4">Coming Soon</h3>
-                            <p class="text-gray-400">This feature is currently under development. Stay tuned for exciting AI-powered fashion tools!</p>
+                    @if (activeTab === 'ai-stylist') {
+                        <div class="ai-tool-content">
+                            <app-ai-stylist></app-ai-stylist>
                         </div>
-                    </div>
-                }
+                    }
             </div>
         </div>
     </div>
