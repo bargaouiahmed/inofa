@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { first, firstValueFrom } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 interface SignUpRequest{
   username:string,
@@ -16,10 +17,11 @@ interface SignInRequest{
   providedIn: 'root'
 })
 export class Authservice {
-  private baseUrl:string;
-  constructor(private http: HttpClient){
+  private baseUrl: string;
+  
+  constructor(private http: HttpClient) {
     this.http = http;
-    this.baseUrl = "http://localhost:8080/api/auth/";
+    this.baseUrl = `${environment.apiBaseUrl}/auth/`;
   }
 
 

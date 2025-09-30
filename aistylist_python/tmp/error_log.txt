@@ -1,0 +1,3 @@
+Error in virtual try-on: open
+Human image bytes length: 142952
+Product image bytes length: 36904
