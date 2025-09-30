@@ -75,4 +75,28 @@ export class AiService {
       throw error;
     }
   }
+
+
+
+  
+
+
+  async aiStylist(imageBase64:string, occasion:string){
+    try{
+      const response = await firstValueFrom(
+        this.http.post(this.baseUrl+"ai-stylist", {image_b64:imageBase64, occasion:occasion},{
+          headers:{
+            'Content-Type':'application/json'
+          },
+          responseType:'json'
+        })
+      );
+      console.log("AI Stylist response:", response)
+      return response as {image_b64:string, report:string};
+    }catch(error){
+      console.error("Error during AI Stylist:", error)
+      throw(error)
+    }
+    
+  }
 }
